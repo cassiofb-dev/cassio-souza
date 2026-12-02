@@ -2,14 +2,13 @@
   "name": "cassio-souza",
   "version": "0.0.0",
   "private": true,
-  "packageManager": "pnpm@11.3.0",
   "scripts": {
     "docusaurus": "docusaurus",
     "start": "docusaurus start --port 3333 --host 0.0.0.0",
     "build": "docusaurus build",
     "swizzle": "docusaurus swizzle",
-    "deploy": "docusaurus build && wrangler deploy",
-    "preview": "wrangler dev",
+    "deploy": "docusaurus build && wrangler pages deploy",
+    "preview": "wrangler pages dev",
     "clear": "docusaurus clear",
     "serve": "docusaurus serve --port 3333 --host 0.0.0.0",
     "write-translations": "docusaurus write-translations",
@@ -47,5 +46,18 @@
   },
   "engines": {
     "node": ">=22.12.0"
+  },
+  "overrides": {
+    "serialize-javascript": "^7.1.4",
+    "tinypool": "^2.1.2",
+    "uuid": "^11.1.1",
+    "websocket-driver": "^0.8.3",
+    "ws": "^8.23.1"
+  },
+  "allowScripts": {
+    "@swc/core": true,
+    "esbuild": true,
+    "workerd": true,
+    "core-js": false
   }
 }
