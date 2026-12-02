@@ -1,7 +1,8 @@
-import clsx from 'clsx';
 import styles from './styles.module.css';
-import Heading from '@theme/Heading';
 import React from 'react';
+import UndrawProgrammingSvg from '@site/static/img/undraw_programming.svg';
+import UndrawFrontendSvg from '@site/static/img/undraw_frontend.svg';
+import UndrawBackendSvg from '@site/static/img/undraw_backend.svg';
 
 type FeatureItem = {
   title: string;
@@ -12,7 +13,7 @@ type FeatureItem = {
 const FeatureList: FeatureItem[] = [
   {
     title: 'Brazilian Fullstack Developer',
-    Svg: require('@site/static/img/undraw_programming.svg').default,
+    Svg: UndrawProgrammingSvg,
     description: (
       <>
         Hello there! My name is Cássio Fernando and I'm a Fullstack Dev based at Brazil.
@@ -22,7 +23,7 @@ const FeatureList: FeatureItem[] = [
   },
   {
     title: 'Frontend Expert',
-    Svg: require('@site/static/img/undraw_frontend.svg').default,
+    Svg: UndrawFrontendSvg,
     description: (
       <>
         4 Years of experience in the most used frontend frameworks like
@@ -32,7 +33,7 @@ const FeatureList: FeatureItem[] = [
   },
   {
     title: 'Backend Expert',
-    Svg: require('@site/static/img/undraw_backend.svg').default,
+    Svg: UndrawBackendSvg,
     description: (
       <>
         4 Years of experience in the most used backend frameworks like
@@ -44,7 +45,7 @@ const FeatureList: FeatureItem[] = [
 
 function Feature({title, Svg, description}: FeatureItem) {
   return (
-    <div className={clsx('col col--4')}>
+    <div className="col col--4">
       <div className="text--center">
         <Svg className={styles.featureSvg} role="img" />
       </div>

@@ -1,14 +1,11 @@
-import numericRegex from "./numericRegex";
+import { parseNumericValue } from "./numericRegex";
 
 /**
- * Converts two strings to numbers and compares them.
+ * Extracts numbers from two values and compares them numerically.
  */
-const compareStringNumbers = (a: string, b: string) => {
-  a = String(a);
-  b = String(b);
-
-  const x = Number(a?.match(numericRegex)?.shift()) || 0;
-  const y = Number(b?.match(numericRegex)?.shift()) || 0;
+const compareStringNumbers = (a: unknown, b: unknown): number => {
+  const x = parseNumericValue(a) ?? 0;
+  const y = parseNumericValue(b) ?? 0;
 
   return x - y;
 };

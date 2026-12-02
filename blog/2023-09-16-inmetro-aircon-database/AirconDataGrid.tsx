@@ -1,19 +1,23 @@
-import cloneDeep from "lodash/cloneDeep";
-
 import React from "react";
 
-import { useColorMode } from "@docusaurus/theme-common";
-
-import { CssBaseline, ThemeProvider, createTheme } from "@mui/material";
-import { DataGrid, GridColDef, GridToolbar } from "@mui/x-data-grid";
-
+import DataGrid, {
+  dataGridStyles,
+  type GridColDef,
+} from "../../src/components/DataGrid";
 import compareStringNumbers from "../../src/utils/compareStringNumbers";
-import numericRegex from "../../src/utils/numericRegex";
-import randomString from "../../src/utils/randomString";
+import { parseNumericValue } from "../../src/utils/numericRegex";
 
 import INMETRO_AIRCON_DATABASE from "./inmetro_aircon_database.json";
 
-const columnsInitialState: GridColDef[] = [
+type AirconRecord = Record<string, string | number | null>;
+
+const COMPARABLE_FIELDS = [
+  "CAPACIDADE DE REFRIGERAÇÃO (BTU/H)",
+  "IDRS",
+  "CONSUMO DE ENERGIA (KWH/ANO)",
+] as const;
+
+const COLUMNS: readonly GridColDef<AirconRecord>[] = [
   {
     field: "FORNECEDOR",
     headerName: "Provider",
@@ -22,12 +26,12 @@ const columnsInitialState: GridColDef[] = [
   {
     field: "MARCA",
     headerName: "Brand",
-    width: 192,
+    width: 150,
   },
   {
     field: "TIPO",
     headerName: "Type",
-    width: 192,
+    width: 160,
   },
   {
     field: "UNIDADE INTERNA (SPLIT)",
@@ -42,35 +46,35 @@ const columnsInitialState: GridColDef[] = [
   {
     field: "MODELO (JANELA)",
     headerName: "Model (Window)",
-    width: 192,
+    width: 160,
   },
   {
     field: "FUNÇÃO",
     headerName: "Function",
-    width: 192,
+    width: 140,
   },
   {
     field: "TENSÃO",
     headerName: "Tension",
-    width: 192,
+    width: 110,
   },
   {
     field: "ROTAÇÃO",
     headerName: "Rotation",
-    width: 192,
+    width: 160,
   },
   {
     field: "FLUÍDO REFRIGERANTE",
     headerName: "Refrigerant Fluid",
-    width: 192,
+    width: 150,
   },
   {
     field: "N° DE REGISTRO",
     headerName: "Registration Number",
-    width: 192,
+    width: 160,
   },
   {
-    field: "CAPACIDADE DE REFRIGERAÇÃO (BTU\/H)",
+    field: "CAPACIDADE DE REFRIGERAÇÃO (BTU/H)",
     headerName: "Refrigeration Capacity (BTU/H)",
     width: 192,
     sortComparator: compareStringNumbers,
@@ -78,11 +82,11 @@ const columnsInitialState: GridColDef[] = [
   {
     field: "IDRS",
     headerName: "IDRS",
-    width: 192,
+    width: 110,
     sortComparator: compareStringNumbers,
   },
   {
-    field: "CONSUMO DE ENERGIA (KWH\/ANO)",
+    field: "CONSUMO DE ENERGIA (KWH/ANO)",
     headerName: "Energy Consumption (KWH/Year)",
     width: 192,
     sortComparator: compareStringNumbers,
@@ -90,121 +94,82 @@ const columnsInitialState: GridColDef[] = [
   {
     field: "FAIXA DE CLASSIFICAÇÃO",
     headerName: "Classification",
-    width: 192,
+    width: 130,
   },
 ];
 
-export default function AirconDataGrid() {
-  const { colorMode } = useColorMode();
+const DATABASE_ROWS = INMETRO_AIRCON_DATABASE as AirconRecord[];
 
-  const darkTheme = createTheme({
-    palette: {
-      mode: "dark",
-    },
-  });
+const BASE_AIRCON_OPTIONS = Array.from(
+  new Set(
+    DATABASE_ROWS.map((row) => row["UNIDADE INTERNA (SPLIT)"]).filter(
+      (value): value is string => typeof value === "string" && value.length > 0,
+    ),
+  ),
+);
 
-  const lightTheme = createTheme({
-    palette: {
-      mode: "light",
-    },
-  });
+export default function AirconDataGrid(): React.JSX.Element {
+  const [baseAircon, setBaseAircon] = React.useState("");
+  const baseAirconId = React.useId();
 
-  const comparableFields = [
-    "CAPACIDADE DE REFRIGERAÇÃO (BTU\/H)",
-    "IDRS",
-    "CONSUMO DE ENERGIA (KWH\/ANO)",
-  ];
+  const rows = React.useMemo(() => {
+    if (!baseAircon) {
+      return DATABASE_ROWS;
+    }
 
-  const [selectedValues, setSelectedValues] = React.useState({
-    baseAircon: null,
-  });
-
-  const [rows, setRows] = React.useState(cloneDeep(INMETRO_AIRCON_DATABASE));
-  const [columns, setColumns] = React.useState(cloneDeep(columnsInitialState));
-
-  const handleBaseAirconChange = (event: any) => {
-    setRows(cloneDeep(INMETRO_AIRCON_DATABASE));
-    setColumns(cloneDeep(columnsInitialState));
-
-    setSelectedValues({
-      ...selectedValues,
-      baseAircon: event.target.value,
-    });
-  }
-
-  const applyChanges = () => {
-    setRows(cloneDeep(INMETRO_AIRCON_DATABASE));
-    setColumns(cloneDeep(columnsInitialState));
-
-    const { baseAircon } = selectedValues;
-
-    const newRows = cloneDeep(INMETRO_AIRCON_DATABASE);
-    const newColumns = cloneDeep(columnsInitialState) as GridColDef[];
-
-    const baseAirconRow = cloneDeep(newRows.filter(row => row["UNIDADE INTERNA (SPLIT)"] === baseAircon).pop());
-
-    if (Boolean(baseAirconRow) && baseAircon) {
-      for (const comparableField of comparableFields) {
-        for (const row of newRows) {
-          row[comparableField] = (row[comparableField] / baseAirconRow[comparableField]) * 100;
-          row[comparableField] = row[comparableField].toFixed(3) + "%";
-        }
+    let baseAirconRow: AirconRecord | undefined;
+    for (let i = DATABASE_ROWS.length - 1; i >= 0; i--) {
+      if (DATABASE_ROWS[i]["UNIDADE INTERNA (SPLIT)"] === baseAircon) {
+        baseAirconRow = DATABASE_ROWS[i];
+        break;
       }
     }
 
-    setRows(cloneDeep(newRows));
-    setColumns(cloneDeep(newColumns));
-  };
-
-  React.useEffect(() => {
-    applyChanges();
-  }, [selectedValues]);
-
-  const createBaseAirconSelectItem = (airconData, index) => {
-    if (airconData["UNIDADE INTERNA (SPLIT)"]) {
-      return (
-        <option key={index}>{airconData["UNIDADE INTERNA (SPLIT)"]}</option>
-      );
+    if (!baseAirconRow) {
+      return DATABASE_ROWS;
     }
-  };
+
+    return DATABASE_ROWS.map((row) => {
+      const nextRow: AirconRecord = { ...row };
+      for (const field of COMPARABLE_FIELDS) {
+        const value = parseNumericValue(row[field]);
+        const baseValue = parseNumericValue(baseAirconRow[field]);
+        nextRow[field] =
+          value !== null && baseValue !== null && baseValue !== 0
+            ? `${((value / baseValue) * 100).toFixed(3)}%`
+            : null;
+      }
+      return nextRow;
+    });
+  }, [baseAircon]);
+
+  const controls = (
+    <div className={dataGridStyles.controlGroup}>
+      <label htmlFor={baseAirconId} className={dataGridStyles.controlLabel}>
+        Base Aircon Internal Unity (100%):
+      </label>
+      <select
+        id={baseAirconId}
+        className={dataGridStyles.select}
+        value={baseAircon}
+        onChange={(event) => setBaseAircon(event.target.value)}
+      >
+        <option value="">None</option>
+        {BASE_AIRCON_OPTIONS.map((unit) => (
+          <option key={unit} value={unit}>
+            {unit}
+          </option>
+        ))}
+      </select>
+    </div>
+  );
 
   return (
-    <div style={{ height: 400, width: "100%", marginBottom: "128px" }}>
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "center",
-          marginBottom: "16px",
-        }}
-      >
-        <div style={{ margin: "4px" }}>
-          <label htmlFor="baseAircon" style={{ marginRight: "16px" }}>
-            Base Aircon Internal Unity (100%):
-          </label>
-          <select name="baseAircon" id="baseAircon" onChange={handleBaseAirconChange}>
-            <option value="">None</option>
-            {INMETRO_AIRCON_DATABASE.map(createBaseAirconSelectItem)}
-          </select>
-        </div>
-      </div>
-      <ThemeProvider theme={colorMode === "dark" ? darkTheme : lightTheme}>
-        <CssBaseline />
-        <DataGrid
-          getRowId={(row) => randomString()}
-          rows={rows}
-          columns={columns}
-          slots={{
-            toolbar: GridToolbar,
-          }}
-          sx={{
-            "& .MuiDataGrid-columnHeaderTitle": {
-              textOverflow: "clip",
-              whiteSpace: "break-spaces",
-              lineHeight: 1.5,
-            },
-          }}
-        />
-      </ThemeProvider>
-    </div>
+    <DataGrid
+      rows={rows}
+      columns={COLUMNS}
+      exportFileName="inmetro-aircon-database.csv"
+      controls={controls}
+    />
   );
 }
