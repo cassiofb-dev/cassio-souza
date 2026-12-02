@@ -1,10 +1,6 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "cassio-souza",
-  "compatibility_date": "2026-11-29",
-  "assets": {
-    "directory": "./build",
-    "html_handling": "drop-trailing-slash",
-    "not_found_handling": "404-page"
-  }
+  "compatibility_date": "2026-12-01",
+  "pages_build_output_dir": "./build"
 }
