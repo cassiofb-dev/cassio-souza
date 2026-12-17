@@ -1,4 +1,4 @@
-import { parseNumericValue } from "./numericRegex";
+import { parseNumericValue } from './numericRegex';
 
 /**
  * Extracts numbers from two values and compares them numerically.

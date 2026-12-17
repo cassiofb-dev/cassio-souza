@@ -1,5 +1,5 @@
 import styles from './styles.module.css';
-import React from 'react';
+import type React from 'react';
 import UndrawProgrammingSvg from '@site/static/img/undraw_programming.svg';
 import UndrawFrontendSvg from '@site/static/img/undraw_frontend.svg';
 import UndrawBackendSvg from '@site/static/img/undraw_backend.svg';
@@ -16,8 +16,8 @@ const FeatureList: FeatureItem[] = [
     Svg: UndrawProgrammingSvg,
     description: (
       <>
-        Hello there! My name is Cássio Fernando and I'm a Fullstack Dev based at Brazil.
-        Hope you like my Blog and Tutorials!
+        Hello there! My name is Cássio Fernando and I'm a Fullstack Dev based at Brazil. Hope you
+        like my Blog and Tutorials!
       </>
     ),
   },
@@ -26,8 +26,8 @@ const FeatureList: FeatureItem[] = [
     Svg: UndrawFrontendSvg,
     description: (
       <>
-        4 Years of experience in the most used frontend frameworks like
-        Angular, Boostrap, Jquery and React.
+        4 Years of experience in the most used frontend frameworks like Angular, Boostrap, Jquery
+        and React.
       </>
     ),
   },
@@ -36,23 +36,21 @@ const FeatureList: FeatureItem[] = [
     Svg: UndrawBackendSvg,
     description: (
       <>
-        4 Years of experience in the most used backend frameworks like
-        Express, FastAPI, Laravel, and NestJS.
+        4 Years of experience in the most used backend frameworks like Express, FastAPI, Laravel,
+        and NestJS.
       </>
     ),
   },
 ];
 
-function Feature({title, Svg, description}: FeatureItem) {
+function Feature({ title, Svg, description }: FeatureItem) {
   return (
     <div className="col col--4">
       <div className="text--center">
         <Svg className={styles.featureSvg} role="img" />
       </div>
       <div className="text--center padding-horiz--md">
-        <p className={styles.featureHeading}>
-          {title}
-        </p>
+        <p className={styles.featureHeading}>{title}</p>
         <p>{description}</p>
       </div>
     </div>
@@ -64,8 +62,8 @@ export default function HomepageFeatures(): React.JSX.Element {
     <section className={styles.features}>
       <div className="container">
         <div className="row">
-          {FeatureList.map((props, idx) => (
-            <Feature key={idx} {...props} />
+          {FeatureList.map((props) => (
+            <Feature key={props.title} {...props} />
           ))}
         </div>
       </div>

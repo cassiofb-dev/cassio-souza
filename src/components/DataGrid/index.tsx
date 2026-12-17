@@ -1,20 +1,16 @@
-import React from "react";
-import styles from "./styles.module.css";
+import React from 'react';
+import styles from './styles.module.css';
 
 export type SortComparator = (a: unknown, b: unknown) => number;
 
-export interface GridColDef<
-  T extends Record<string, unknown> = Record<string, unknown>,
-> {
+export interface GridColDef<T extends Record<string, unknown> = Record<string, unknown>> {
   field: keyof T & string;
   headerName: string;
   width?: number;
   sortComparator?: SortComparator;
 }
 
-export interface DataGridProps<
-  T extends Record<string, unknown> = Record<string, unknown>,
-> {
+export interface DataGridProps<T extends Record<string, unknown> = Record<string, unknown>> {
   rows: readonly T[];
   columns: readonly GridColDef<T>[];
   getRowId?: (row: T, index: number) => string | number;
@@ -24,7 +20,7 @@ export interface DataGridProps<
   controls?: React.ReactNode;
 }
 
-type SortDirection = "asc" | "desc";
+type SortDirection = 'asc' | 'desc';
 
 interface SortState {
   field: string;
@@ -32,22 +28,22 @@ interface SortState {
 }
 
 function isEmptyCell(value: unknown): boolean {
-  return value === null || value === undefined || value === "";
+  return value === null || value === undefined || value === '';
 }
 
 function defaultCompare(a: unknown, b: unknown): number {
-  if (typeof a === "number" && typeof b === "number") {
+  if (typeof a === 'number' && typeof b === 'number') {
     return a - b;
   }
   return String(a).localeCompare(String(b), undefined, {
     numeric: true,
-    sensitivity: "base",
+    sensitivity: 'base',
   });
 }
 
 function escapeCsvField(value: unknown): string {
   if (isEmptyCell(value)) {
-    return "";
+    return '';
   }
   const text = String(value);
   if (/[",\r\n]/.test(text)) {
@@ -58,26 +54,22 @@ function escapeCsvField(value: unknown): string {
 
 export { styles as dataGridStyles };
 
-export default function DataGrid<
-  T extends Record<string, unknown> = Record<string, unknown>,
->({
+export default function DataGrid<T extends Record<string, unknown> = Record<string, unknown>>({
   rows,
   columns,
   getRowId,
   initialPageSize = 100,
   pageSizeOptions = [25, 50, 100],
-  exportFileName = "table-data.csv",
+  exportFileName = 'table-data.csv',
   controls,
 }: DataGridProps<T>): React.JSX.Element {
-  const [searchQuery, setSearchQuery] = React.useState("");
+  const [searchQuery, setSearchQuery] = React.useState('');
   const [sortState, setSortState] = React.useState<SortState | null>(null);
   const [page, setPage] = React.useState(0);
   const [pageSize, setPageSize] = React.useState(initialPageSize);
   const [compact, setCompact] = React.useState(false);
   const [columnMenuOpen, setColumnMenuOpen] = React.useState(false);
-  const [hiddenFields, setHiddenFields] = React.useState<ReadonlySet<string>>(
-    () => new Set(),
-  );
+  const [hiddenFields, setHiddenFields] = React.useState<ReadonlySet<string>>(() => new Set());
 
   const pageSizeId = React.useId();
   const columnMenuRef = React.useRef<HTMLDivElement | null>(null);
@@ -87,23 +79,20 @@ export default function DataGrid<
       return;
     }
     const handlePointerDown = (event: MouseEvent) => {
-      if (
-        columnMenuRef.current &&
-        !columnMenuRef.current.contains(event.target as Node)
-      ) {
+      if (columnMenuRef.current && !columnMenuRef.current.contains(event.target as Node)) {
         setColumnMenuOpen(false);
       }
     };
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
+      if (event.key === 'Escape') {
         setColumnMenuOpen(false);
       }
     };
-    document.addEventListener("mousedown", handlePointerDown);
-    document.addEventListener("keydown", handleKeyDown);
+    document.addEventListener('mousedown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
     return () => {
-      document.removeEventListener("mousedown", handlePointerDown);
-      document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener('mousedown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
     };
   }, [columnMenuOpen]);
 
@@ -143,7 +132,7 @@ export default function DataGrid<
       return filteredRows;
     }
     const comparator = column.sortComparator ?? defaultCompare;
-    const multiplier = sortState.direction === "asc" ? 1 : -1;
+    const multiplier = sortState.direction === 'asc' ? 1 : -1;
 
     return [...filteredRows].sort((entryA, entryB) => {
       const valueA = entryA.row[column.field];
@@ -177,10 +166,10 @@ export default function DataGrid<
   const handleSort = (field: string) => {
     setSortState((prev) => {
       if (!prev || prev.field !== field) {
-        return { field, direction: "asc" };
+        return { field, direction: 'asc' };
       }
-      if (prev.direction === "asc") {
-        return { field, direction: "desc" };
+      if (prev.direction === 'asc') {
+        return { field, direction: 'desc' };
       }
       return null;
     });
@@ -201,15 +190,15 @@ export default function DataGrid<
 
   const handleExportCsv = () => {
     const headerRow = visibleColumns
-      .map((col) => escapeCsvField(col.headerName.replace(/\n/g, " ")))
-      .join(",");
+      .map((col) => escapeCsvField(col.headerName.replace(/\n/g, ' ')))
+      .join(',');
     const dataRows = sortedRows.map(({ row }) =>
-      visibleColumns.map((col) => escapeCsvField(row[col.field])).join(","),
+      visibleColumns.map((col) => escapeCsvField(row[col.field])).join(','),
     );
-    const csvContent = [headerRow, ...dataRows].join("\r\n");
-    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+    const csvContent = [headerRow, ...dataRows].join('\r\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
+    const link = document.createElement('a');
     link.href = url;
     link.download = exportFileName;
     link.click();
@@ -223,7 +212,7 @@ export default function DataGrid<
     <div className={styles.container}>
       {controls ? <div className={styles.controls}>{controls}</div> : null}
 
-      <div className={`${styles.gridFrame} ${compact ? styles.compact : ""}`}>
+      <div className={`${styles.gridFrame} ${compact ? styles.compact : ''}`}>
         <div className={styles.toolbar}>
           <div className={styles.searchWrapper}>
             <input
@@ -240,7 +229,7 @@ export default function DataGrid<
                 className={styles.clearButton}
                 aria-label="Clear search"
                 onClick={() => {
-                  setSearchQuery("");
+                  setSearchQuery('');
                   setPage(0);
                 }}
               >
@@ -280,7 +269,7 @@ export default function DataGrid<
                           checked={checked}
                           onChange={() => toggleColumn(col.field)}
                         />
-                        <span>{col.headerName.replace(/\n/g, " ")}</span>
+                        <span>{col.headerName.replace(/\n/g, ' ')}</span>
                       </label>
                     );
                   })}
@@ -293,7 +282,7 @@ export default function DataGrid<
               className={styles.toolbarButton}
               onClick={() => setCompact((prev) => !prev)}
             >
-              {compact ? "Standard" : "Compact"}
+              {compact ? 'Standard' : 'Compact'}
             </button>
 
             <button
@@ -314,15 +303,11 @@ export default function DataGrid<
                 {visibleColumns.map((column) => {
                   const isSorted = sortState?.field === column.field;
                   const ariaSort = isSorted
-                    ? sortState.direction === "asc"
-                      ? "ascending"
-                      : "descending"
-                    : "none";
-                  const indicator = !isSorted
-                    ? "⇅"
-                    : sortState.direction === "asc"
-                      ? "▲"
-                      : "▼";
+                    ? sortState.direction === 'asc'
+                      ? 'ascending'
+                      : 'descending'
+                    : 'none';
+                  const indicator = !isSorted ? '⇅' : sortState.direction === 'asc' ? '▲' : '▼';
 
                   return (
                     <th
@@ -342,7 +327,7 @@ export default function DataGrid<
                         <span
                           aria-hidden="true"
                           className={`${styles.sortIndicator} ${
-                            isSorted ? styles.sortIndicatorActive : ""
+                            isSorted ? styles.sortIndicatorActive : ''
                           }`}
                         >
                           {indicator}
@@ -356,10 +341,7 @@ export default function DataGrid<
             <tbody>
               {paginatedRows.length === 0 ? (
                 <tr>
-                  <td
-                    colSpan={visibleColumns.length}
-                    className={styles.emptyState}
-                  >
+                  <td colSpan={visibleColumns.length} className={styles.emptyState}>
                     No matching rows found.
                   </td>
                 </tr>
@@ -370,11 +352,8 @@ export default function DataGrid<
                       const value = row[column.field];
                       const empty = isEmptyCell(value);
                       return (
-                        <td
-                          key={column.field}
-                          className={empty ? styles.emptyCell : undefined}
-                        >
-                          {empty ? "—" : String(value)}
+                        <td key={column.field} className={empty ? styles.emptyCell : undefined}>
+                          {empty ? '—' : String(value)}
                         </td>
                       );
                     })}

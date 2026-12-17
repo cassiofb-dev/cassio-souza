@@ -1,91 +1,83 @@
-import React from "react";
+import React from 'react';
 
-import DataGrid, {
-  dataGridStyles,
-  type GridColDef,
-} from "../../src/components/DataGrid";
-import compareStringNumbers from "../../src/utils/compareStringNumbers";
-import { parseNumericValue } from "../../src/utils/numericRegex";
+import DataGrid, { dataGridStyles, type GridColDef } from '../../src/components/DataGrid';
+import compareStringNumbers from '../../src/utils/compareStringNumbers';
+import { parseNumericValue } from '../../src/utils/numericRegex';
 
 export type GpuRecord = Record<string, string | number | null>;
 
-const FPS_FIELDS = [
-  "1080p Ultra",
-  "1080p Medium",
-  "1440p Ultra",
-  "4K Ultra",
-] as const;
+const FPS_FIELDS = ['1080p Ultra', '1080p Medium', '1440p Ultra', '4K Ultra'] as const;
 
 const UNIT_MAP: Record<string, string> = {
-  TDP: "FPS per Watts",
-  Bandwidth: "FPS per GB/s",
-  VRAM: "FPS per GB",
-  Clock: "FPS per MHz",
-  "Shaders Count": "FPS per Shaders Count",
+  TDP: 'FPS per Watts',
+  Bandwidth: 'FPS per GB/s',
+  VRAM: 'FPS per GB',
+  Clock: 'FPS per MHz',
+  'Shaders Count': 'FPS per Shaders Count',
 };
 
 const BASE_COLUMNS: readonly GridColDef<GpuRecord>[] = [
   {
-    field: "Graphics Card",
-    headerName: "Graphics Card",
+    field: 'Graphics Card',
+    headerName: 'Graphics Card',
     width: 192,
   },
   {
-    field: "1080p Ultra",
-    headerName: "1080p Ultra\n(FPS)",
+    field: '1080p Ultra',
+    headerName: '1080p Ultra\n(FPS)',
     width: 160,
     sortComparator: compareStringNumbers,
   },
   {
-    field: "1080p Medium",
-    headerName: "1080p Medium\n(FPS)",
+    field: '1080p Medium',
+    headerName: '1080p Medium\n(FPS)',
     width: 160,
     sortComparator: compareStringNumbers,
   },
   {
-    field: "1440p Ultra",
-    headerName: "1440p Ultra\n(FPS)",
+    field: '1440p Ultra',
+    headerName: '1440p Ultra\n(FPS)',
     width: 160,
     sortComparator: compareStringNumbers,
   },
   {
-    field: "4K Ultra",
-    headerName: "4K Ultra\n(FPS)",
+    field: '4K Ultra',
+    headerName: '4K Ultra\n(FPS)',
     width: 160,
     sortComparator: compareStringNumbers,
   },
   {
-    field: "Chipset",
-    headerName: "Chipset",
+    field: 'Chipset',
+    headerName: 'Chipset',
     width: 120,
   },
   {
-    field: "Shaders Count",
-    headerName: "Shaders Count",
+    field: 'Shaders Count',
+    headerName: 'Shaders Count',
     width: 150,
     sortComparator: compareStringNumbers,
   },
   {
-    field: "Clock",
-    headerName: "Clock",
+    field: 'Clock',
+    headerName: 'Clock',
     width: 120,
     sortComparator: compareStringNumbers,
   },
   {
-    field: "VRAM",
-    headerName: "VRAM",
+    field: 'VRAM',
+    headerName: 'VRAM',
     width: 192,
     sortComparator: compareStringNumbers,
   },
   {
-    field: "Bandwidth",
-    headerName: "Bandwidth",
+    field: 'Bandwidth',
+    headerName: 'Bandwidth',
     width: 130,
     sortComparator: compareStringNumbers,
   },
   {
-    field: "TDP",
-    headerName: "TDP",
+    field: 'TDP',
+    headerName: 'TDP',
     width: 100,
     sortComparator: compareStringNumbers,
   },
@@ -96,8 +88,8 @@ export default function GpuTableDatabase({
 }: {
   gpuDatabase: readonly GpuRecord[];
 }): React.JSX.Element {
-  const [divisorField, setDivisorField] = React.useState("");
-  const [baseGpu, setBaseGpu] = React.useState("");
+  const [divisorField, setDivisorField] = React.useState('');
+  const [baseGpu, setBaseGpu] = React.useState('');
 
   const divisorId = React.useId();
   const baseGpuId = React.useId();
@@ -109,9 +101,7 @@ export default function GpuTableDatabase({
     const unitLabel = UNIT_MAP[divisorField];
     return BASE_COLUMNS.map((col) => ({
       ...col,
-      headerName: unitLabel
-        ? col.headerName.replace("FPS", unitLabel)
-        : col.headerName,
+      headerName: unitLabel ? col.headerName.replace('FPS', unitLabel) : col.headerName,
     }));
   }, [divisorField]);
 
@@ -121,9 +111,7 @@ export default function GpuTableDatabase({
     }
 
     const computeRowMetrics = (row: GpuRecord): Record<string, number | null> => {
-      const divisorValue = divisorField
-        ? parseNumericValue(row[divisorField])
-        : null;
+      const divisorValue = divisorField ? parseNumericValue(row[divisorField]) : null;
       const metrics: Record<string, number | null> = {};
 
       for (const fpsField of FPS_FIELDS) {
@@ -131,8 +119,7 @@ export default function GpuTableDatabase({
         if (rawFps === null) {
           metrics[fpsField] = null;
         } else if (divisorField) {
-          metrics[fpsField] =
-            divisorValue && divisorValue !== 0 ? rawFps / divisorValue : null;
+          metrics[fpsField] = divisorValue && divisorValue !== 0 ? rawFps / divisorValue : null;
         } else {
           metrics[fpsField] = rawFps;
         }
@@ -141,7 +128,7 @@ export default function GpuTableDatabase({
     };
 
     const baseGpuRecord = baseGpu
-      ? gpuDatabase.find((row) => row["Graphics Card"] === baseGpu)
+      ? gpuDatabase.find((row) => row['Graphics Card'] === baseGpu)
       : undefined;
     const baseMetrics = baseGpuRecord ? computeRowMetrics(baseGpuRecord) : null;
 
@@ -158,9 +145,7 @@ export default function GpuTableDatabase({
         if (baseMetrics) {
           const baseValue = baseMetrics[fpsField];
           nextRow[fpsField] =
-            baseValue && baseValue !== 0
-              ? `${((value / baseValue) * 100).toFixed(3)}%`
-              : null;
+            baseValue && baseValue !== 0 ? `${((value / baseValue) * 100).toFixed(3)}%` : null;
         } else {
           nextRow[fpsField] = value.toFixed(3);
         }
@@ -203,7 +188,7 @@ export default function GpuTableDatabase({
         >
           <option value="">None</option>
           {gpuDatabase.map((gpuData) => {
-            const name = String(gpuData["Graphics Card"] ?? "");
+            const name = String(gpuData['Graphics Card'] ?? '');
             return (
               <option key={name} value={name}>
                 {name}
@@ -219,7 +204,7 @@ export default function GpuTableDatabase({
     <DataGrid
       rows={rows}
       columns={columns}
-      getRowId={(row) => String(row["Graphics Card"])}
+      getRowId={(row) => String(row['Graphics Card'])}
       exportFileName="gpu-database.csv"
       controls={controls}
     />

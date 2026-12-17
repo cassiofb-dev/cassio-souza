@@ -103,14 +103,14 @@
   cursor: pointer;
 }
 
-.toolbarButton:hover:not(:disabled) {
-  background-color: var(--ifm-hover-overlay);
-  border-color: var(--ifm-color-emphasis-400);
-}
-
 .toolbarButton:disabled {
   opacity: 0.45;
   cursor: not-allowed;
+}
+
+.toolbarButton:hover:not(:disabled) {
+  background-color: var(--ifm-hover-overlay);
+  border-color: var(--ifm-color-emphasis-400);
 }
 
 .columnMenuWrapper {
@@ -195,11 +195,6 @@
   vertical-align: middle;
 }
 
-.table th:last-child,
-.table td:last-child {
-  border-right: none;
-}
-
 .sortButton {
   display: flex;
   align-items: center;
@@ -238,6 +233,11 @@
   border-bottom: 1px solid var(--ifm-table-border-color);
   padding: 0.55rem 0.75rem;
   vertical-align: middle;
+}
+
+.table th:last-child,
+.table td:last-child {
+  border-right: none;
 }
 
 .compact .table td {
