@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
@@ -8,7 +8,7 @@ import Heading from '@theme/Heading';
 import styles from './index.module.css';
 
 function HomepageHeader() {
-  const {siteConfig} = useDocusaurusContext();
+  const { siteConfig } = useDocusaurusContext();
   return (
     <header className={`hero hero--primary ${styles.heroBanner}`}>
       <div className="container">
@@ -17,9 +17,7 @@ function HomepageHeader() {
         </Heading>
         <p className="hero__subtitle">{siteConfig.tagline}</p>
         <div className={styles.buttons}>
-          <Link
-            className="button button--secondary button--lg"
-            to="/tutorials/welcome">
+          <Link className="button button--secondary button--lg" to="/tutorials/welcome">
             Checkout some of my Tutorials
           </Link>
         </div>
@@ -29,11 +27,9 @@ function HomepageHeader() {
 }
 
 export default function Home(): React.JSX.Element {
-  const {siteConfig} = useDocusaurusContext();
+  const { siteConfig } = useDocusaurusContext();
   return (
-    <Layout
-      title={`Hi! I am ${siteConfig.title}`}
-      description="Personal Website and Blog.">
+    <Layout title={`Hi! I am ${siteConfig.title}`} description="Personal Website and Blog.">
       <HomepageHeader />
       <main>
         <HomepageFeatures />

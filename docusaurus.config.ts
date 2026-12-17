@@ -67,16 +67,14 @@ const config: Config = {
           sidebarPath: './sidebars.ts',
           // Please change this to your repo.
           // Remove this to remove the "edit this page" links.
-          editUrl:
-            'https://github.com/cassiofb-dev/cassio-souza/tree/main',
+          editUrl: 'https://github.com/cassiofb-dev/cassio-souza/tree/main',
           routeBasePath: '/tutorials',
         },
         blog: {
           showReadingTime: true,
           // Please change this to your repo.
           // Remove this to remove the "edit this page" links.
-          editUrl:
-            'https://github.com/cassiofb-dev/cassio-souza/tree/main',
+          editUrl: 'https://github.com/cassiofb-dev/cassio-souza/tree/main',
           onUntruncatedBlogPosts: 'ignore',
         },
         theme: {
@@ -108,7 +106,11 @@ const config: Config = {
           label: 'Tutorials',
         },
         { to: '/blog', label: 'Blog', position: 'left' },
-        { href: 'https://cassiofernando.com/pdfs/cassio-fernando-cv.en.pdf', label: 'Curriculum', position: 'right' },
+        {
+          href: 'https://cassiofernando.com/pdfs/cassio-fernando-cv.en.pdf',
+          label: 'Curriculum',
+          position: 'right',
+        },
         {
           href: 'https://matrix.to/#/@cassio:mozilla.org',
           label: 'Matrix',

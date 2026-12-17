@@ -1,99 +1,96 @@
-import React from "react";
+import React from 'react';
 
-import DataGrid, {
-  dataGridStyles,
-  type GridColDef,
-} from "../../src/components/DataGrid";
-import compareStringNumbers from "../../src/utils/compareStringNumbers";
-import { parseNumericValue } from "../../src/utils/numericRegex";
+import DataGrid, { dataGridStyles, type GridColDef } from '../../src/components/DataGrid';
+import compareStringNumbers from '../../src/utils/compareStringNumbers';
+import { parseNumericValue } from '../../src/utils/numericRegex';
 
-import INMETRO_AIRCON_DATABASE from "./inmetro_aircon_database.json";
+import INMETRO_AIRCON_DATABASE from './inmetro_aircon_database.json';
 
 type AirconRecord = Record<string, string | number | null>;
 
 const COMPARABLE_FIELDS = [
-  "CAPACIDADE DE REFRIGERAÇÃO (BTU/H)",
-  "IDRS",
-  "CONSUMO DE ENERGIA (KWH/ANO)",
+  'CAPACIDADE DE REFRIGERAÇÃO (BTU/H)',
+  'IDRS',
+  'CONSUMO DE ENERGIA (KWH/ANO)',
 ] as const;
 
 const COLUMNS: readonly GridColDef<AirconRecord>[] = [
   {
-    field: "FORNECEDOR",
-    headerName: "Provider",
+    field: 'FORNECEDOR',
+    headerName: 'Provider',
     width: 192,
   },
   {
-    field: "MARCA",
-    headerName: "Brand",
+    field: 'MARCA',
+    headerName: 'Brand',
     width: 150,
   },
   {
-    field: "TIPO",
-    headerName: "Type",
+    field: 'TIPO',
+    headerName: 'Type',
     width: 160,
   },
   {
-    field: "UNIDADE INTERNA (SPLIT)",
-    headerName: "Internal Unity (Split)",
+    field: 'UNIDADE INTERNA (SPLIT)',
+    headerName: 'Internal Unity (Split)',
     width: 192,
   },
   {
-    field: "UNIDADE EXTERNA (SPLIT)",
-    headerName: "External Unity (Split)",
+    field: 'UNIDADE EXTERNA (SPLIT)',
+    headerName: 'External Unity (Split)',
     width: 192,
   },
   {
-    field: "MODELO (JANELA)",
-    headerName: "Model (Window)",
+    field: 'MODELO (JANELA)',
+    headerName: 'Model (Window)',
     width: 160,
   },
   {
-    field: "FUNÇÃO",
-    headerName: "Function",
+    field: 'FUNÇÃO',
+    headerName: 'Function',
     width: 140,
   },
   {
-    field: "TENSÃO",
-    headerName: "Tension",
+    field: 'TENSÃO',
+    headerName: 'Tension',
     width: 110,
   },
   {
-    field: "ROTAÇÃO",
-    headerName: "Rotation",
+    field: 'ROTAÇÃO',
+    headerName: 'Rotation',
     width: 160,
   },
   {
-    field: "FLUÍDO REFRIGERANTE",
-    headerName: "Refrigerant Fluid",
+    field: 'FLUÍDO REFRIGERANTE',
+    headerName: 'Refrigerant Fluid',
     width: 150,
   },
   {
-    field: "N° DE REGISTRO",
-    headerName: "Registration Number",
+    field: 'N° DE REGISTRO',
+    headerName: 'Registration Number',
     width: 160,
   },
   {
-    field: "CAPACIDADE DE REFRIGERAÇÃO (BTU/H)",
-    headerName: "Refrigeration Capacity (BTU/H)",
+    field: 'CAPACIDADE DE REFRIGERAÇÃO (BTU/H)',
+    headerName: 'Refrigeration Capacity (BTU/H)',
     width: 192,
     sortComparator: compareStringNumbers,
   },
   {
-    field: "IDRS",
-    headerName: "IDRS",
+    field: 'IDRS',
+    headerName: 'IDRS',
     width: 110,
     sortComparator: compareStringNumbers,
   },
   {
-    field: "CONSUMO DE ENERGIA (KWH/ANO)",
-    headerName: "Energy Consumption (KWH/Year)",
+    field: 'CONSUMO DE ENERGIA (KWH/ANO)',
+    headerName: 'Energy Consumption (KWH/Year)',
     width: 192,
     sortComparator: compareStringNumbers,
   },
   {
-    field: "FAIXA DE CLASSIFICAÇÃO",
-    headerName: "Classification",
+    field: 'FAIXA DE CLASSIFICAÇÃO',
+    headerName: 'Classification',
     width: 130,
   },
 ];
@@ -102,14 +99,14 @@ const DATABASE_ROWS = INMETRO_AIRCON_DATABASE as AirconRecord[];
 
 const BASE_AIRCON_OPTIONS = Array.from(
   new Set(
-    DATABASE_ROWS.map((row) => row["UNIDADE INTERNA (SPLIT)"]).filter(
-      (value): value is string => typeof value === "string" && value.length > 0,
+    DATABASE_ROWS.map((row) => row['UNIDADE INTERNA (SPLIT)']).filter(
+      (value): value is string => typeof value === 'string' && value.length > 0,
     ),
   ),
 );
 
 export default function AirconDataGrid(): React.JSX.Element {
-  const [baseAircon, setBaseAircon] = React.useState("");
+  const [baseAircon, setBaseAircon] = React.useState('');
   const baseAirconId = React.useId();
 
   const rows = React.useMemo(() => {
@@ -119,7 +116,7 @@ export default function AirconDataGrid(): React.JSX.Element {
 
     let baseAirconRow: AirconRecord | undefined;
     for (let i = DATABASE_ROWS.length - 1; i >= 0; i--) {
-      if (DATABASE_ROWS[i]["UNIDADE INTERNA (SPLIT)"] === baseAircon) {
+      if (DATABASE_ROWS[i]['UNIDADE INTERNA (SPLIT)'] === baseAircon) {
         baseAirconRow = DATABASE_ROWS[i];
         break;
       }

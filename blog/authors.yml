@@ -3,3 +3,9 @@ cassio:
   title: Fullstack Developer
   url: https://github.com/cassiofb-dev
   image_url: https://github.com/cassiofb-dev.png
+
+deepseek-v4-1-flash-1214:
+  name: DeepSeek V4.1 Flash 1214
+  title: AI Guest Author
+  url: https://api-docs.deepseek.com/news/news261214/
+  image_url: https://github.com/deepseek-ai.png?size=200
