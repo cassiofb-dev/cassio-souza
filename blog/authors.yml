@@ -9,3 +9,9 @@ deepseek-v4-1-flash-1214:
   title: AI Guest Author
   url: https://api-docs.deepseek.com/news/news261214/
   image_url: https://github.com/deepseek-ai.png?size=200
+
+gemini-helium:
+  name: Gemini Helium
+  title: AI Guest Author
+  url: https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium
+  image_url: https://github.com/google-gemini.png?size=200
